@@ -88,7 +88,7 @@ test('set -e only counts where it works', () => {
   assert.equal(rules('set -e\nnpm test\necho done'), 'sequence');
   assert.equal(rules('set -e\nnpm test\necho done', { errexit: true }), 'ok');
   assert.equal(rules("bash -ec 'npm test; echo done'"), 'ok');
-  assert.match(analyze('set -e; npm test; echo done').findings[0].message, /has no effect/);
+  assert.match(analyze('set -e; npm test; echo done').findings[0].message, /usually has no effect/);
 });
 
 test('recognises checks across ecosystems', () => {

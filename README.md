@@ -55,7 +55,7 @@ The hook never approves a command, so your permission rules keep working. If tru
 
 It also looks inside `( )`, `{ }`, `if`, loops, `$( )`, `bash -c "..."` and variables (`T="npm test"; $T | tail`). It ignores text that only mentions a check, such as `grep "npm test" . | head`.
 
-**`set -e` does not save you.** Claude Code's Bash tool runs commands in a way that [disables `set -e`](https://github.com/anthropics/claude-code/issues/90611). `set -o pipefail` does work, so that is what truexit suggests.
+**`set -e` does not save you.** Claude Code's Bash tool runs commands in a way that [disables `set -e`](https://github.com/anthropics/claude-code/issues/90611). The old bash 3.2 that ships with macOS is an exception, so do not rely on either behaviour. `set -o pipefail` works everywhere, and that is what truexit suggests.
 
 **`pipefail` is not always right either.** With `| head` it can fail a passing run (the producer is killed by SIGPIPE), and with `| grep` it fails when nothing matches. For those, truexit saves the output to a temporary file and returns the real exit code.
 

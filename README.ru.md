@@ -50,7 +50,7 @@ set -o pipefail; npm test 2>&1 | tail -20
 | `cargo test && echo OK \|\| echo FAIL` | всегда возвращает 0 | предупреждает |
 | `for d in a b; do npm test; done` | учитывается только последний запуск | предупреждает |
 
-**`set -e` не спасает:** внутри Bash-инструмента Claude Code он [не действует](https://github.com/anthropics/claude-code/issues/90611). `set -o pipefail` работает, поэтому truexit предлагает его. Для `| head` и `| grep`, где `pipefail` может завалить успешный прогон, вывод сохраняется во временный файл, а возвращается настоящий код.
+**`set -e` не спасает:** внутри Bash-инструмента Claude Code он [не действует](https://github.com/anthropics/claude-code/issues/90611). Исключение: старый bash 3.2 из macOS, поэтому полагаться на `set -e` не стоит. `set -o pipefail` работает везде, его truexit и предлагает. Для `| head` и `| grep`, где `pipefail` может завалить успешный прогон, вывод сохраняется во временный файл, а возвращается настоящий код.
 
 ## Без Claude Code
 

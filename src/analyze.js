@@ -240,7 +240,7 @@ function describe({ rule, check, by, setE }) {
     case 'or-true': return `\`|| ${by}\` turns a failed \`${check}\` into exit code 0.`;
     case 'or-echo': return `If \`${check}\` fails, \`${by}\` runs and the exit code becomes 0.`;
     case 'loop': return `A loop only reports its last iteration, so an earlier \`${check}\` failure is lost. Add \`|| exit 1\` inside the loop.`;
-    default: return `\`${by}\` runs after \`${check}\` and replaces its exit code.${setE ? ' `set -e` does not help: it has no effect in the Claude Code Bash tool.' : ''}`;
+    default: return `\`${by}\` runs after \`${check}\` and replaces its exit code.${setE ? ' `set -e` does not help: it usually has no effect in the Claude Code Bash tool.' : ''}`;
   }
 }
 

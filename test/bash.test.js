@@ -12,7 +12,9 @@ const BASH = process.env.TRUEXIT_TEST_SHELL
   ?? (process.platform === 'win32' ? 'C:\\Program Files\\Git\\bin\\bash.exe' : 'bash');
 const major = Number(spawnSync(BASH, ['-c', 'echo $BASH_VERSINFO'], { encoding: 'utf8' }).stdout);
 const skip = major ? false : 'bash not found';
-const supported = (command) => major >= 4 || !command.includes('|&'); // macOS ships bash 3.2
+// macOS ships bash 3.2, which has no `|&` and, unlike newer versions, still obeys
+// `set -e` in an eval inside an && list, so there is nothing to repair there.
+const supported = (command) => major >= 4 || !/\|&|^set -e;/.test(command);
 const quote = (s) => `'${s.replaceAll("'", "'\\''")}'`;
 
 /** Runs commands in a few parallel shells; resolves to [{code, out}] in order. */
