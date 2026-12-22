@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 343" width="1200" height="343" role="img" aria-label="truexit: Stops failed tests from hiding behind | tail">
+<clipPath id="c"><rect width="1200" height="343" rx="14"/></clipPath>
+<g clip-path="url(#c)">
+<rect width="1200" height="343" fill="#15181B"/>
+<rect width="1200" height="196" fill="#8CC4F5"/>
+<text x="48" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="76" font-weight="700" letter-spacing="-3" fill="#15181B">truexit</text>
+<text x="51" y="156" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="29" fill="#15181B">Stops failed tests from hiding behind | tail</text>
+<text x="1152" y="52" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#15181B">Code and agents</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="19" fill="#B9C0C6">
+<text x="48" y="246" xml:space="preserve"><tspan fill="#8CC4F5">$</tspan><tspan fill="#fff"> npm test 2&gt;&amp;1 | tail -20</tspan></text>
+<text x="48" y="273" xml:space="preserve"><tspan fill="#8CC4F5">$</tspan><tspan fill="#fff"> echo $?</tspan></text>
+<text x="48" y="300" xml:space="preserve">0          # npm test failed. This 0 belongs to tail.</text>
+</g>
+</g>
+</svg>
