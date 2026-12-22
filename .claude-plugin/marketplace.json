@@ -1,0 +1,14 @@
+{
+  "name": "truexit",
+  "description": "Honest exit codes for AI coding agents",
+  "owner": {
+    "name": "cacawaca"
+  },
+  "plugins": [
+    {
+      "name": "truexit",
+      "source": "./",
+      "description": "Blocks shell commands that would hide a failed test, build or lint"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "truexit",
+  "version": "0.1.0",
+  "description": "Stops AI coding agents from hiding failed tests behind `| tail`. Finds shell commands whose exit code lies, and rewrites them.",
+  "type": "module",
+  "bin": {
+    "truexit": "bin/truexit.js"
+  },
+  "exports": "./src/analyze.js",
+  "files": [
+    "bin",
+    "src",
+    "hooks",
+    ".claude-plugin",
+    "README.ru.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-hook",
+    "ai-agents",
+    "coding-agent",
+    "exit-code",
+    "pipefail",
+    "bash",
+    "testing",
+    "ci",
+    "linter"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cacawaca/truexit.git"
+  }
+}

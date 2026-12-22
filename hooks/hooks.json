@@ -1,0 +1,13 @@
+{
+  "description": "Blocks shell commands that would hide a failed test, build or lint",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/truexit.js\" hook", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
