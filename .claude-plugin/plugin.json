@@ -1,6 +1,6 @@
 {
   "name": "truexit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stops failed tests, builds and lints from being reported as passed because a pipe or fallback hid the exit code.",
   "license": "MIT",
   "keywords": [

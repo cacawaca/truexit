@@ -1,14 +1,14 @@
 {
   "name": "truexit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stops AI coding agents from hiding failed tests behind `| tail`. Finds shell commands whose exit code lies, and rewrites them.",
   "type": "module",
   "bin": {
-    "truexit": "bin/truexit.js"
+    "truexit": "cli/truexit.js"
   },
   "exports": "./src/analyze.js",
   "files": [
-    "bin",
+    "cli",
     "src",
     "hooks",
     ".claude-plugin",

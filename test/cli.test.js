@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BIN = fileURLToPath(new URL('../bin/truexit.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../cli/truexit.js', import.meta.url));
 const env = { ...process.env, TRUEXIT_EXTRA: '', TRUEXIT_MODE: '' };
 const run = (args, input) => spawnSync(process.execPath, [BIN, ...args], { input, encoding: 'utf8', env });
 const hook = (command, args = [], tool = 'Bash') => {
